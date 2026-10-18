@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory text-forest-950 font-sans antialiased;
+}
+
+::selection {
+  @apply bg-gold-500/30;
+}
+
+/* Elegant thin scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #faf7f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1dbca;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #96c0a7;
+}
+
+/* Scroll reveal default (hidden) state — .revealed transitions in */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle kente-inspired woven pattern strip */
+.pattern-strip {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(201, 162, 39, 0.16) 0 2px,
+      transparent 2px 14px
+    ),
+    repeating-linear-gradient(-45deg, rgba(201, 162, 39, 0.16) 0 2px, transparent 2px 14px);
+}
